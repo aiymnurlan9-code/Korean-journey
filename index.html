@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korean Journey</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --purple:#8c72cf;
+  --light:#f2edff;
+  --pink:#f9dce9;
+  --cream:#fffaf4;
+  --text:#39334d;
+  --muted:#9189a4;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  background:#fff;
+  padding:28px 18px;
+  border-right:1px solid #eee8f6;
+  position:fixed;
+  height:100vh;
+  overflow:auto;
+}
+.logo {font-size:23px;font-weight:900;color:var(--purple);margin:0 10px 35px}
+.logo span {color:#e5a6c3}
+.nav-label {font-size:11px;color:#aaa1b9;margin:22px 12px 9px;font-weight:800;letter-spacing:1px}
+.nav-btn {
+  width:100%;border:0;background:transparent;text-align:left;
+  padding:12px;border-radius:13px;color:#716980;
+  font-weight:800;margin:3px 0;
+}
+.nav-btn:hover,.nav-btn.active {background:var(--light);color:var(--purple)}
+.main {margin-left:245px;padding:35px;width:calc(100% - 245px);max-width:1250px}
+.top {display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.greeting {font-size:14px;color:var(--muted)}
+h1 {font-size:29px;margin:4px 0;font-weight:900}
+h2 {font-size:22px;margin:0 0 18px}
+h3 {margin:0 0 9px}
+.avatar {background:var(--pink);border-radius:50%;padding:12px;font-size:23px}
+.page {display:none}
+.page.active {display:block}
+.card {
+  background:#fff;border-radius:23px;padding:23px;
+  box-shadow:0 5px 25px rgba(75,54,115,.05);
+  margin-bottom:20px;
+}
+.hero {
+  background:linear-gradient(120deg,#e9ddff,#fbe5ed);
+  border-radius:25px;padding:30px;margin-bottom:22px;
+}
+.hero h2 {font-size:27px}
+.hero p {color:#756b8b;max-width:520px}
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
+.stat {background:white;padding:18px;border-radius:18px}
+.stat strong {display:block;font-size:25px;color:var(--purple)}
+.stat span {font-size:12px;color:var(--muted);font-weight:800}
+.section-title {display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.course {background:#fff;border-radius:20px;padding:20px}
+.course-icon {font-size:30px;margin-bottom:12px}
+.muted {color:var(--muted);font-size:14px}
+.btn {
+  background:var(--purple);color:white;border:0;
+  border-radius:13px;padding:12px 19px;font-weight:900;
+}
+.btn:hover {opacity:.9}
+.btn.secondary {background:var(--light);color:var(--purple)}
+input,textarea {
+  width:100%;padding:13px 15px;border:1px solid #e9e2f2;
+  border-radius:13px;margin:7px 0 15px;background:#fff;
+  outline:none;color:var(--text);
+}
+textarea {min-height:100px;resize:vertical}
+label {font-weight:800;font-size:13px}
+.lesson {border:1px solid #eee8f6;border-radius:16px;padding:16px;margin:12px 0}
+.lesson a {color:var(--purple);font-weight:800}
+iframe {width:100%;aspect-ratio:16/9;border:0;border-radius:15px;margin-top:12px}
+.tag {display:inline-block;background:var(--light);color:var(--purple);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900}
+.journey {
+  background:#fff;border-radius:22px;padding:25px;
+  display:flex;align-items:center;justify-content:space-around;
+  text-align:center;gap:8px;flex-wrap:wrap;
+}
+.journey div {font-weight:900;color:var(--purple)}
+.journey span {font-size:30px;display:block}
+.quote {font-style:italic;color:#817494}
+.notice {background:#fff5e9;border-radius:14px;padding:14px;color:#80654d;font-size:13px}
+@media(max-width:750px) {.sidebar {width:75px;padding:20px 8px}
+ .logo {font-size:0;margin:0 0 25px}
+ .logo:after {content:"KJ";font-size:20px}
+ .nav-label {display:none}
+ .nav-btn {font-size:0;text-align:center;padding:13px 3px}
+ .nav-btn::first-letter {font-size:18px}
+ .main {margin-left:75px;width:calc(100% - 75px);padding:20px 13px}
+ .stats {gap:8px}
+ .stat {padding:12px}
+ .stat strong {font-size:20px}
+ h1 {font-size:23px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">Korean<span>Journey</span></div>
+  <div class="nav-label">LEARN</div>
+  <button class="nav-btn active" data-page="home">🏠 Home</button>
+  <button class="nav-btn" data-page="courses">📚 Courses</button>
+  <button class="nav-btn" data-page="vocabulary">🌷 Vocabulary</button>
+  <button class="nav-btn" data-page="practice">✏️ Practice</button>
+  <div class="nav-label">MY SPACE</div>
+  <button class="nav-btn" data-page="planner">📅 Study Planner</button>
+  <button class="nav-btn" data-page="workbook">📓 My Workbook</button>
+  <div class="nav-label">COMMUNITY</div>
+  <button class="nav-btn" data-page="group">💌 Study Group</button>
+  <div class="nav-label">TEACHING</div>
+  <button class="nav-btn" data-page="teacher">👩🏻‍🏫 Teacher Studio</button>
+</aside>
+
+<main class="main">
+<header class="top">
+ <div>
+  <div class="greeting" id="greeting">YOUR KOREAN LEARNING SPACE</div>
+  <h1 id="heading">Welcome to your journey 🌸</h1>
+ </div>
+ <div class="avatar">🐰</div>
+</header>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <span class="tag">YOUR KOREAN JOURNEY</span>
+  <h2>안녕하세요! 🌸</h2>
+  <p>Every new word brings you one step closer to understanding Korean.</p>
+  <p class="quote" id="quote">"Small steps every day lead to big changes."</p>
+  <button class="btn" onclick="showPage('courses')">Continue learning →</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="points">0</strong><span>YOUR POINT</span></div>
+  <div class="stat"><strong>1 🔥</strong><span>DAY STREAK</span></div>
+  <div class="stat"><strong id="lessonCount">0</strong><span>YOUR LESSONS</span></div>
+ </div>
+ <div class="section-title"><h2>Your journey to Seoul</h2></div>
+ <div class="journey">
+  <div><span>🌱</span>START</div>
+  <div><span>🐰</span>YOU ARE HERE</div>
+  <div><span>🌸</span>SEOUL</div>
+ </div>
+ <div class="section-title"><h2>Continue learning</h2></div>
+ <div class="grid">
+  <div class="course"><div class="course-icon">📚</div><h3>Courses</h3><p class="muted">Explore your Korean lessons.</p><button class="btn secondary" onclick="showPage('courses')">Open</button></div>
+  <div class="course"><div class="course-icon">📝</div><h3>Vocabulary</h3><p class="muted">Learn new Korean words.</p><button class="btn secondary" onclick="showPage('vocabulary')">Open</button></div>
+  <div class="course"><div class="course-icon">👩🏻‍🏫</div><h3>Teacher Studio</h3><p class="muted">Create and manage lessons.</p><button class="btn secondary" onclick="showPage('teacher')">Open</button></div>
+ </div>
+</section>
+
+<section class="page" id="courses">
+ <h2>My Courses 📚</h2>
+ <p class="muted">Your Korean learning starts here.</p>
+ <div id="courseLessons"></div>
+</section>
+
+<section class="page" id="teacher">
+ <div class="hero">
+  <span class="tag">TEACHER SPACE</span>
+  <h2>Teacher Studio 👩🏻‍🏫</h2>
+  <p>Create your own Korean lessons and add YouTube video materials.</p>
+ </div>
+ <div class="card">
+  <h2>Create a new lesson</h2>
+  <label>Lesson title</label>
+  <input id="lessonTitle" placeholder="For example: Hangul — Korean Alphabet">
+  <label>Lesson description</label>
+  <textarea id="lessonDescription" placeholder="What will students learn?"></textarea>
+  <label>YouTube video link</label>
+  <input id="lessonVideo" placeholder="Paste a YouTube link here">
+  <label>Vocabulary or notes</label>
+  <textarea id="lessonNotes" placeholder="Add Korean words, translations or grammar notes"></textarea>
+  <button class="btn" onclick="addLesson()">＋ Publish lesson</button>
+  <p class="muted">Your lessons will appear in the Courses section on this device.</p>
+ </div>
+ <div class="card">
+  <h2>My lessons</h2>
+  <div id="teacherLessons"><p class="muted">You haven't created any lessons yet.</p></div>
+ </div>
+ <div class="notice">Demo version: lessons are saved in this browser only. A real teacher account and shared student access will be added with the platform's backend.</div>
+</section>
+
+<section class="page" id="vocabulary">
+ <h2>Vocabulary 🌷</h2>
+ <div class="grid">
+  <div class="course"><h3>안녕하세요</h3><p class="muted">Annyeonghaseyo</p><strong>Hello</strong></div>
+  <div class="course"><h3>감사합니다</h3><p class="muted">Gamsahamnida</p><strong>Thank you</strong></div>
+  <div class="course"><h3>사랑</h3><p class="muted">Sarang</p><strong>Love</strong></div>
+  <div class="course"><h3>친구</h3><p class="muted">Chingu</p><strong>Friend</strong></div>
+  <div class="course"><h3>학교</h3><p class="muted">Hakgyo</p><strong>School</strong></div>
+  <div class="course"><h3>행복</h3><p class="muted">Haengbok</p><strong>Happiness</strong></div>
+ </div>
+</section>
+
+<section class="page" id="practice">
+ <h2>Practice ✏️</h2>
+ <div class="card">
+  <h3>What does 감사합니다 mean?</h3>
+  <button class="btn secondary" onclick="alert('Correct! It means Thank you 🌸')">Thank you</button>
+  <button class="btn secondary" onclick="alert('Try again!')">Goodbye</button>
+  <button class="btn secondary" onclick="alert('Try again!')">Friend</button>
+ </div>
+</section>
+
+<section class="page" id="planner">
+ <h2>Study Planner 📅</h2>
+ <div class="card">
+  <label>New study task</label>
+  <input id="taskInput" placeholder="For example: Learn 10 new words">
+  <button class="btn" onclick="addTask()">Add task</button>
+  <div id="tasks"></div>
+ </div>
+</section>
+
+<section class="page" id="workbook">
+ <h2>My Workbook 📓</h2>
+ <div class="card">
+  <p class="muted">Your personal learning notes.</p>
+  <textarea id="notebook" placeholder="Write your Korean notes here..."></textarea>
+  <span class="tag" id="saveStatus">Saved on this device</span>
+ </div>
+</section>
+
+<section class="page" id="group">
+ <h2>Study Group 💌</h2>
+ <div class="hero">
+  <h2>Learn together!</h2>
+  <p>A space for sharing your learning progress and encouraging each other.</p>
+  <p class="muted">Group sharing and student accounts will be connected in a future version.</p>
+ </div>
+</section>
+</main>
+</div>
+
+<script>
+const pages = document.querySelectorAll('.page');
+const navButtons = document.querySelectorAll('.nav-btn');
+
+function showPage(id) {
+ pages.forEach(p => p.classList.toggle('active',p.id===id));
+ navButtons.forEach(b => b.classList.toggle('active',b.dataset.page===id));
+ const names = {
+  home:'Welcome to your journey 🌸',
+  courses:'My Courses 📚',
+  vocabulary:'Vocabulary 🌷',
+  practice:'Practice ✏️',
+  planner:'Study Planner 📅',
+  workbook:'My Workbook 📓',
+  group:'Study Group 💌',
+  teacher:'Teacher Studio 👩🏻‍🏫'
+ };
+ document.getElementById('heading').textContent=names[id]||'Korean Journey';
+ window.scrollTo(0,0);
+}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+const quotes=[
+ '"Small steps every day lead to big changes."',
+ '"You are closer than you were yesterday."',
+ '"Every word is a new beginning."',
+ '"천천히, 하지만 꾸준히 — Slowly, but consistently."'
+];
+document.getElementById('quote').textContent=quotes[new Date().getDate()%quotes.length];
+
+function getLessons(){
+ return JSON.parse(localStorage.getItem('kj_lessons')||'[]');
+}
+function saveLessons(lessons){
+ localStorage.setItem('kj_lessons',JSON.stringify(lessons));
+ renderLessons();
+}
+function getYoutubeId(url){const match=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+ return match?match[1]:null;
+}
+function addLesson(){
+ const title=document.getElementById('lessonTitle').value.trim();
+ const description=document.getElementById('lessonDescription').value.trim();
+ const video=document.getElementById('lessonVideo').value.trim();
+ const notes=document.getElementById('lessonNotes').value.trim();
+ if(!title){alert('Please enter a lesson title.');return;}
+ const lessons=getLessons();
+ lessons.push({title,description,video,notes});
+ saveLessons(lessons);
+ document.getElementById('lessonTitle').value='';
+ document.getElementById('lessonDescription').value='';
+ document.getElementById('lessonVideo').value='';
+ document.getElementById('lessonNotes').value='';
+ alert('Your lesson has been added!');
+}
+function renderLessons(){
+ const lessons=getLessons();
+ const teacher=document.getElementById('teacherLessons');
+ const courses=document.getElementById('courseLessons');
+ document.getElementById('lessonCount').textContent=lessons.length;
+ if(!lessons.length){
+  teacher.innerHTML='<p class="muted">You haven’t created any lessons yet.</p>';
+  courses.innerHTML='<div class="card"><p class="muted">Your lessons will appear here.</p></div>';
+  return;
+ }
+ teacher.innerHTML='';
+ courses.innerHTML='';
+ lessons.forEach((lesson,index)=>{
+  const id=getYoutubeId(lesson.video||'');
+  const video=id?<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>:'';
+  const html=<h3>${escapeHTML(lesson.title)}</h3>
+   <p class="muted">${escapeHTML(lesson.description||'Korean lesson')}</p>
+   ${video}
+   <p>${escapeHTML(lesson.notes||'')}</p>;
+  const teacherCard=document.createElement('div');
+  teacherCard.className='lesson';
+  teacherCard.innerHTML=html+<button class="btn secondary" onclick="deleteLesson(${index})">Delete lesson</button>;
+  teacher.appendChild(teacherCard);
+  const courseCard=document.createElement('div');
+  courseCard.className='card';
+  courseCard.innerHTML=html;
+  courses.appendChild(courseCard);
+ });
+}
+function escapeHTML(text){
+ return String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function deleteLesson(index){
+ const lessons=getLessons();
+ lessons.splice(index,1);
+ saveLessons(lessons);
+}
+function addTask(){
+ const input=document.getElementById('taskInput');
+ if(!input.value.trim())return;
+ const item=document.createElement('p');
+ item.textContent='☐ '+input.value;
+ document.getElementById('tasks').appendChild(item);
+ input.value='';
+}
+const notebook=document.getElementById('notebook');
+notebook.value=localStorage.getItem('kj_notes')||'';
+notebook.addEventListener('input',()=>{
+ localStorage.setItem('kj_notes',notebook.value);
+ document.getElementById('saveStatus').textContent='Saved ✓';
+});
+function greeting(){
+ const hour=new Date().getHours();
+ document.getElementById('greeting').textContent=
+ hour<12?'GOOD MORNING 🌸':hour<18?'GOOD AFTERNOON 🌸':'GOOD EVENING 🌙';
+}
+greeting();
+renderLessons();
+</script>
+</body>
+</html>
