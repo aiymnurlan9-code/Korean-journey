@@ -256,112 +256,193 @@ const pages = document.querySelectorAll('.page');
 const navButtons = document.querySelectorAll('.nav-btn');
 
 function showPage(id) {
- pages.forEach(p => p.classList.toggle('active',p.id===id));
- navButtons.forEach(b => b.classList.toggle('active',b.dataset.page===id));
- const names = {
-  home:'Welcome to your journey 🌸',
-  courses:'My Courses 📚',
-  vocabulary:'Vocabulary 🌷',
-  practice:'Practice ✏️',
-  planner:'Study Planner 📅',
-  workbook:'My Workbook 📓',
-  group:'Study Group 💌',
-  teacher:'Teacher Studio 👩🏻‍🏫'
- };
- document.getElementById('heading').textContent=names[id]||'Korean Journey';
- window.scrollTo(0,0);
-}
-navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+  pages.forEach(p => p.classList.toggle('active', p.id === id));
+  navButtons.forEach(b => b.classList.toggle('active', b.dataset.page === id));
 
-const quotes=[
- '"Small steps every day lead to big changes."',
- '"You are closer than you were yesterday."',
- '"Every word is a new beginning."',
- '"천천히, 하지만 꾸준히 — Slowly, but consistently."'
-];
-document.getElementById('quote').textContent=quotes[new Date().getDate()%quotes.length];
+  const names = {
+    home: 'Welcome to your journey 🌸',
+    courses: 'My Courses 📚',
+    vocabulary: 'Vocabulary 🌷',
+    practice: 'Practice ✏️',
+    planner: 'Study Planner 📅',
+    workbook: 'My Workbook 📓',
+    group: 'Study Group 💌',
+    teacher: 'Teacher Studio 👩🏻‍🏫'
+  };
 
-function getLessons(){
- return JSON.parse(localStorage.getItem('kj_lessons')||'[]');
+  document.getElementById('heading').textContent =
+    names[id] || 'Korean Journey';
+
+  window.scrollTo(0, 0);
 }
-function saveLessons(lessons){
- localStorage.setItem('kj_lessons',JSON.stringify(lessons));
- renderLessons();
-}
-function getYoutubeId(url){const match=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
- return match?match[1]:null;
-}
-function addLesson(){
- const title=document.getElementById('lessonTitle').value.trim();
- const description=document.getElementById('lessonDescription').value.trim();
- const video=document.getElementById('lessonVideo').value.trim();
- const notes=document.getElementById('lessonNotes').value.trim();
- if(!title){alert('Please enter a lesson title.');return;}
- const lessons=getLessons();
- lessons.push({title,description,video,notes});
- saveLessons(lessons);
- document.getElementById('lessonTitle').value='';
- document.getElementById('lessonDescription').value='';
- document.getElementById('lessonVideo').value='';
- document.getElementById('lessonNotes').value='';
- alert('Your lesson has been added!');
-}
-function renderLessons(){
- const lessons=getLessons();
- const teacher=document.getElementById('teacherLessons');
- const courses=document.getElementById('courseLessons');
- document.getElementById('lessonCount').textContent=lessons.length;
- if(!lessons.length){
-  teacher.innerHTML='<p class="muted">You haven’t created any lessons yet.</p>';
-  courses.innerHTML='<div class="card"><p class="muted">Your lessons will appear here.</p></div>';
-  return;
- }
- teacher.innerHTML='';
- courses.innerHTML='';
- lessons.forEach((lesson,index)=>{
-  const id=getYoutubeId(lesson.video||'');
-  const video=id?<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>:'';
-  const html=<h3>${escapeHTML(lesson.title)}</h3>
-   <p class="muted">${escapeHTML(lesson.description||'Korean lesson')}</p>
-   ${video}
-   <p>${escapeHTML(lesson.notes||'')}</p>;
-  const teacherCard=document.createElement('div');
-  teacherCard.className='lesson';
-  teacherCard.innerHTML=html+<button class="btn secondary" onclick="deleteLesson(${index})">Delete lesson</button>;
-  teacher.appendChild(teacherCard);
-  const courseCard=document.createElement('div');
-  courseCard.className='card';
-  courseCard.innerHTML=html;
-  courses.appendChild(courseCard);
- });
-}
-function escapeHTML(text){
- return String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function deleteLesson(index){
- const lessons=getLessons();
- lessons.splice(index,1);
- saveLessons(lessons);
-}
-function addTask(){
- const input=document.getElementById('taskInput');
- if(!input.value.trim())return;
- const item=document.createElement('p');
- item.textContent='☐ '+input.value;
- document.getElementById('tasks').appendChild(item);
- input.value='';
-}
-const notebook=document.getElementById('notebook');
-notebook.value=localStorage.getItem('kj_notes')||'';
-notebook.addEventListener('input',()=>{
- localStorage.setItem('kj_notes',notebook.value);
- document.getElementById('saveStatus').textContent='Saved ✓';
+
+navButtons.forEach(button => {
+  button.addEventListener('click', () => showPage(button.dataset.page));
 });
-function greeting(){
- const hour=new Date().getHours();
- document.getElementById('greeting').textContent=
- hour<12?'GOOD MORNING 🌸':hour<18?'GOOD AFTERNOON 🌸':'GOOD EVENING 🌙';
+
+const quotes = [
+  '"Small steps every day lead to big changes."',
+  '"You are closer than you were yesterday."',
+  '"Every word is a new beginning."',
+  '"천천히, 하지만 꾸준히 — Slowly, but consistently."'
+];
+
+document.getElementById('quote').textContent =
+  quotes[new Date().getDate() % quotes.length];
+
+function getLessons() {
+  try {
+    return JSON.parse(localStorage.getItem('kj_lessons') || '[]');
+  } catch (error) {
+    return [];
+  }
 }
+
+function saveLessons(lessons) {
+  localStorage.setItem('kj_lessons', JSON.stringify(lessons));
+  renderLessons();
+}
+
+function getYoutubeId(url) {
+  const match = url.match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/
+  );
+
+  return match ? match[1] : null;
+}
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function addLesson() {
+  const title = document.getElementById('lessonTitle').value.trim();
+  const description = document.getElementById('lessonDescription').value.trim();
+  const video = document.getElementById('lessonVideo').value.trim();
+  const notes = document.getElementById('lessonNotes').value.trim();
+
+  if (!title) {
+    alert('Please enter a lesson title.');
+    return;
+  }
+
+  const lessons = getLessons();
+
+  lessons.push({
+    title,
+    description,
+    video,
+    notes
+  });
+
+  saveLessons(lessons);
+
+  document.getElementById('lessonTitle').value = '';
+  document.getElementById('lessonDescription').value = '';
+  document.getElementById('lessonVideo').value = '';
+  document.getElementById('lessonNotes').value = '';
+
+  alert('Your lesson has been added!');
+}
+
+function renderLessons() {
+  const lessons = getLessons();
+
+  const teacher = document.getElementById('teacherLessons');
+  const courses = document.getElementById('courseLessons');
+
+  document.getElementById('lessonCount').textContent = lessons.length;
+
+  if (!lessons.length) {
+    teacher.innerHTML =
+      '<p class="muted">You haven’t created any lessons yet.</p>';
+
+    courses.innerHTML =
+      '<div class="card"><p class="muted">Your lessons will appear here.</p></div>';
+
+    return;
+  }
+
+  teacher.innerHTML = '';
+  courses.innerHTML = '';
+
+  lessons.forEach((lesson, index) => {
+    const id = getYoutubeId(lesson.video || '');
+
+    const video = id
+      ? <iframe src="https://www.youtube.com/embed/${id}" allowfullscreen title="YouTube lesson video"></iframe>
+      : '';
+
+    const html = 
+      <h3>${escapeHTML(lesson.title)}</h3>
+      <p class="muted">${escapeHTML(lesson.description || 'Korean lesson')}</p>
+      ${video}
+      <p>${escapeHTML(lesson.notes || '')}</p>
+    ;
+
+    const teacherCard = document.createElement('div');
+    teacherCard.className = 'lesson';
+
+    teacherCard.innerHTML = html +
+      <button class="btn secondary" onclick="deleteLesson(${index})">Delete lesson</button>;
+
+    teacher.appendChild(teacherCard);
+
+    const courseCard = document.createElement('div');
+    courseCard.className = 'card';
+    courseCard.innerHTML = html;
+
+    courses.appendChild(courseCard);
+  });
+}
+
+function deleteLesson(index) {
+  const lessons = getLessons();
+
+  lessons.splice(index, 1);
+
+  saveLessons(lessons);
+}function addTask() {
+  const input = document.getElementById('taskInput');
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const item = document.createElement('p');
+  item.textContent = '☐ ' + text;
+
+  document.getElementById('tasks').appendChild(item);
+
+  input.value = '';
+}
+
+const notebook = document.getElementById('notebook');
+
+notebook.value = localStorage.getItem('kj_notes') || '';
+
+notebook.addEventListener('input', () => {
+  localStorage.setItem('kj_notes', notebook.value);
+
+  document.getElementById('saveStatus').textContent = 'Saved ✓';
+});
+
+function greeting() {
+  const hour = new Date().getHours();
+
+  document.getElementById('greeting').textContent =
+    hour < 12
+      ? 'GOOD MORNING 🌸'
+      : hour < 18
+        ? 'GOOD AFTERNOON 🌸'
+        : 'GOOD EVENING 🌙';
+}
+
 greeting();
 renderLessons();
 </script>
