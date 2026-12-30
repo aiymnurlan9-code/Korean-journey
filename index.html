@@ -1,450 +1,420 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Korean Journey</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --purple:#8c72cf;
-  --light:#f2edff;
-  --pink:#f9dce9;
-  --cream:#fffaf4;
-  --text:#39334d;
-  --muted:#9189a4;
-  --white:#fff;
+:root{
+--bg:#f7f5f0;--white:#fff;--purple:#796bb5;
+--light:#eeeafb;--text:#292936;--muted:#858493;
+--border:#eceaf0;--pink:#f5e8ed;--green:#e6f2e9;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:'Nunito',sans-serif;
-  background:var(--cream);
-  color:var(--text);
-}
-button,input,textarea {font:inherit}
-button {cursor:pointer}
-.layout {display:flex;min-height:100vh}
-.sidebar {
-  width:245px;
-  background:#fff;
-  padding:28px 18px;
-  border-right:1px solid #eee8f6;
-  position:fixed;
-  height:100vh;
-  overflow:auto;
-}
-.logo {font-size:23px;font-weight:900;color:var(--purple);margin:0 10px 35px}
-.logo span {color:#e5a6c3}
-.nav-label {font-size:11px;color:#aaa1b9;margin:22px 12px 9px;font-weight:800;letter-spacing:1px}
-.nav-btn {
-  width:100%;border:0;background:transparent;text-align:left;
-  padding:12px;border-radius:13px;color:#716980;
-  font-weight:800;margin:3px 0;
-}
-.nav-btn:hover,.nav-btn.active {background:var(--light);color:var(--purple)}
-.main {margin-left:245px;padding:35px;width:calc(100% - 245px);max-width:1250px}
-.top {display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.greeting {font-size:14px;color:var(--muted)}
-h1 {font-size:29px;margin:4px 0;font-weight:900}
-h2 {font-size:22px;margin:0 0 18px}
-h3 {margin:0 0 9px}
-.avatar {background:var(--pink);border-radius:50%;padding:12px;font-size:23px}
-.page {display:none}
-.page.active {display:block}
-.card {
-  background:#fff;border-radius:23px;padding:23px;
-  box-shadow:0 5px 25px rgba(75,54,115,.05);
-  margin-bottom:20px;
-}
-.hero {
-  background:linear-gradient(120deg,#e9ddff,#fbe5ed);
-  border-radius:25px;padding:30px;margin-bottom:22px;
-}
-.hero h2 {font-size:27px}
-.hero p {color:#756b8b;max-width:520px}
-.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
-.stat {background:white;padding:18px;border-radius:18px}
-.stat strong {display:block;font-size:25px;color:var(--purple)}
-.stat span {font-size:12px;color:var(--muted);font-weight:800}
-.section-title {display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px}
-.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.course {background:#fff;border-radius:20px;padding:20px}
-.course-icon {font-size:30px;margin-bottom:12px}
-.muted {color:var(--muted);font-size:14px}
-.btn {
-  background:var(--purple);color:white;border:0;
-  border-radius:13px;padding:12px 19px;font-weight:900;
-}
-.btn:hover {opacity:.9}
-.btn.secondary {background:var(--light);color:var(--purple)}
-input,textarea {
-  width:100%;padding:13px 15px;border:1px solid #e9e2f2;
-  border-radius:13px;margin:7px 0 15px;background:#fff;
-  outline:none;color:var(--text);
-}
-textarea {min-height:100px;resize:vertical}
-label {font-weight:800;font-size:13px}
-.lesson {border:1px solid #eee8f6;border-radius:16px;padding:16px;margin:12px 0}
-.lesson a {color:var(--purple);font-weight:800}
-iframe {width:100%;aspect-ratio:16/9;border:0;border-radius:15px;margin-top:12px}
-.tag {display:inline-block;background:var(--light);color:var(--purple);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900}
-.journey {
-  background:#fff;border-radius:22px;padding:25px;
-  display:flex;align-items:center;justify-content:space-around;
-  text-align:center;gap:8px;flex-wrap:wrap;
-}
-.journey div {font-weight:900;color:var(--purple)}
-.journey span {font-size:30px;display:block}
-.quote {font-style:italic;color:#817494}
-.notice {background:#fff5e9;border-radius:14px;padding:14px;color:#80654d;font-size:13px}
-@media(max-width:750px) {.sidebar {width:75px;padding:20px 8px}
- .logo {font-size:0;margin:0 0 25px}
- .logo:after {content:"KJ";font-size:20px}
- .nav-label {display:none}
- .nav-btn {font-size:0;text-align:center;padding:13px 3px}
- .nav-btn::first-letter {font-size:18px}
- .main {margin-left:75px;width:calc(100% - 75px);padding:20px 13px}
- .stats {gap:8px}
- .stat {padding:12px}
- .stat strong {font-size:20px}
- h1 {font-size:23px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:white;border-right:1px solid var(--border);padding:22px 15px}
+.logo{font-size:20px;font-weight:bold;padding:10px;margin-bottom:25px}
+.logo span{color:var(--purple)}
+.nav{display:grid;gap:6px}
+.nav button{border:0;background:white;text-align:left;padding:13px;border-radius:12px;color:#686777}
+.nav button:hover,.nav button.active{background:var(--light);color:var(--purple)}
+.main{padding:30px;max-width:1400px;width:100%;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+h1{font-size:30px;margin:5px 0}
+h2{font-size:21px}
+h3{font-size:16px}
+small,.muted{color:var(--muted)}
+.page{display:none}
+.page.active{display:block}
+.hero{padding:35px;border-radius:24px;background:linear-gradient(120deg,#e9e5f7,#f5e8ed);margin-bottom:22px}
+.hero h2{font-size:35px;max-width:500px}
+.hero p{line-height:1.6;color:#686477}
+.btn{background:var(--purple);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:bold}
+.btn.secondary{background:var(--light);color:var(--purple)}
+.btn.danger{background:#f8e7e7;color:#a34f55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:white;border:1px solid var(--border);border-radius:17px;padding:19px;margin-bottom:14px}
+.stat{font-size:25px;font-weight:bold}
+.stat small{display:block;font-size:12px;font-weight:normal}
+.section{margin:28px 0 14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:white;margin:5px 0 12px}
+textarea{min-height:100px}
+.lesson,.word-item,.task,.note{background:white;border:1px solid var(--border);border-radius:13px;padding:14px;margin:9px 0;display:flex;align-items:center;gap:12px}
+.lesson-info{flex:1}
+.tag{background:var(--light);color:var(--purple);border-radius:20px;padding:5px 9px;font-size:11px}
+.progress{height:7px;background:#eee;border-radius:10px;margin:12px 0}
+.progress span{display:block;height:100%;background:var(--purple);border-radius:10px;width:0}
+.flash{background:var(--light);padding:45px 15px;text-align:center;border-radius:18px;cursor:pointer;margin:15px 0}
+.flash strong{font-size:35px}
+.option{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;background:white;border:1px solid var(--border);border-radius:10px}
+.option:hover{background:var(--light)}
+.option.correct{background:var(--green)}
+.option.wrong{background:#fbe9e9}
+.notice{background:#f8f1dc;padding:14px;border-radius:12px;font-size:13px;line-height:1.5}
+.empty{text-align:center;color:var(--muted);padding:25px}
+footer{text-align:center;color:#aaa;font-size:11px;margin:35px}
+@media(max-width:750px){
+.layout{display:block}
+.sidebar{position:sticky;top:0;z-index:5;padding:9px;border-bottom:1px solid var(--border)}
+.logo{font-size:16px;margin:0;padding:5px 8px}
+.nav{display:flex;overflow-x:auto;gap:4px}
+.nav button{white-space:nowrap;font-size:11px;padding:9px}
+.main{padding:17px 12px}
+.grid,.grid.two{grid-template-columns:1fr}
+.hero{padding:22px}
+.hero h2{font-size:27px}
+h1{font-size:25px}
 }
 </style>
 </head>
 <body>
 <div class="layout">
+
 <aside class="sidebar">
-  <div class="logo">Korean<span>Journey</span></div>
-  <div class="nav-label">LEARN</div>
-  <button class="nav-btn active" data-page="home">🏠 Home</button>
-  <button class="nav-btn" data-page="courses">📚 Courses</button>
-  <button class="nav-btn" data-page="vocabulary">🌷 Vocabulary</button>
-  <button class="nav-btn" data-page="practice">✏️ Practice</button>
-  <div class="nav-label">MY SPACE</div>
-  <button class="nav-btn" data-page="planner">📅 Study Planner</button>
-  <button class="nav-btn" data-page="workbook">📓 My Workbook</button>
-  <div class="nav-label">COMMUNITY</div>
-  <button class="nav-btn" data-page="group">💌 Study Group</button>
-  <div class="nav-label">TEACHING</div>
-  <button class="nav-btn" data-page="teacher">👩🏻‍🏫 Teacher Studio</button>
+  <div class="logo">한 <span>Korean Journey</span></div>
+<nav class="nav">
+<button class="active" data-page="home">⌂ Главная</button>
+<button data-page="courses">▤ Курсы</button>
+<button data-page="vocabulary">가 Словарь</button>
+<button data-page="practice">✦ Практика</button>
+<button data-page="planner">▦ План</button>
+<button data-page="workbook">✎ Тетрадь</button>
+<button data-page="teacher">♧ Преподаватель</button>
+<button data-page="settings">⚙ Настройки</button>
+</nav>
 </aside>
 
 <main class="main">
-<header class="top">
- <div>
-  <div class="greeting" id="greeting">YOUR KOREAN LEARNING SPACE</div>
-  <h1 id="heading">Welcome to your journey 🌸</h1>
- </div>
- <div class="avatar">🐰</div>
+<header>
+<div>
+<small>KOREAN LEARNING PLATFORM</small>
+<h1 id="pageTitle">Главная</h1>
+</div>
+<div class="tag">⭐ <span id="points">0</span> points</div>
 </header>
 
+<!-- HOME -->
 <section class="page active" id="home">
- <div class="hero">
-  <span class="tag">YOUR KOREAN JOURNEY</span>
-  <h2>안녕하세요! 🌸</h2>
-  <p>Every new word brings you one step closer to understanding Korean.</p>
-  <p class="quote" id="quote">"Small steps every day lead to big changes."</p>
-  <button class="btn" onclick="showPage('courses')">Continue learning →</button>
- </div>
- <div class="stats">
-  <div class="stat"><strong id="points">0</strong><span>YOUR POINT</span></div>
-  <div class="stat"><strong>1 🔥</strong><span>DAY STREAK</span></div>
-  <div class="stat"><strong id="lessonCount">0</strong><span>YOUR LESSONS</span></div>
- </div>
- <div class="section-title"><h2>Your journey to Seoul</h2></div>
- <div class="journey">
-  <div><span>🌱</span>START</div>
-  <div><span>🐰</span>YOU ARE HERE</div>
-  <div><span>🌸</span>SEOUL</div>
- </div>
- <div class="section-title"><h2>Continue learning</h2></div>
- <div class="grid">
-  <div class="course"><div class="course-icon">📚</div><h3>Courses</h3><p class="muted">Explore your Korean lessons.</p><button class="btn secondary" onclick="showPage('courses')">Open</button></div>
-  <div class="course"><div class="course-icon">📝</div><h3>Vocabulary</h3><p class="muted">Learn new Korean words.</p><button class="btn secondary" onclick="showPage('vocabulary')">Open</button></div>
-  <div class="course"><div class="course-icon">👩🏻‍🏫</div><h3>Teacher Studio</h3><p class="muted">Create and manage lessons.</p><button class="btn secondary" onclick="showPage('teacher')">Open</button></div>
- </div>
+<div class="hero">
+<span class="tag">안녕하세요!</span>
+<h2>Твой путь к корейскому начинается здесь.</h2>
+<p>Изучай язык постепенно, открывай новые слова, проходи уроки и следи за своим прогрессом.</p>
+<button class="btn" onclick="go('courses')">Начать обучение →</button>
+</div>
+<div class="grid">
+<div class="card"><div class="stat" id="doneCount">0</div><small>Завершено уроков</small></div>
+<div class="card"><div class="stat" id="wordCount">0</div><small>Слов в словаре</small></div>
+<div class="card"><div class="stat" id="pointCount">0</div><small>Баллов получено</small></div>
+</div>
+<h2 class="section">Продолжить обучение</h2>
+<div class="grid two">
+<div class="card"><h3>🔤 Хангыль с нуля</h3><p class="muted">Изучи корейский алфавит и научись читать.</p><button class="btn secondary" onclick="go('courses')">Открыть курс</button></div>
+<div class="card"><h3>💬 Новые слова</h3><p class="muted">Пополняй словарный запас каждый день.</p><button class="btn secondary" onclick="go('vocabulary')">Открыть словарь</button></div>
+</div>
+<h2 class="section">Фраза дня</h2>
+<div class="card" style="background:#f8f1dc">
+<h2>천천히 해도 괜찮아요.</h2>
+<p>Можно не торопиться. Всё получится в своём темпе.</p>
+</div>
 </section>
 
+<!-- COURSES -->
 <section class="page" id="courses">
- <h2>My Courses 📚</h2>
- <p class="muted">Your Korean learning starts here.</p>
- <div id="courseLessons"></div>
+<h2>Мои курсы</h2>
+<p class="muted">Уроки корейского языка от начального уровня.</p>
+<div class="grid">
+<div class="card"><h3>🔤 Хангыль</h3><p class="muted">Корейский алфавит и чтение.</p><div class="progress"><span id="bar1"></span></div><small id="progress1">0/4 уроков</small></div>
+<div class="card"><h3>💬 Лексика</h3><p class="muted">Слова и полезные выражения.</p><div class="progress"><span id="bar2"></span></div><small id="progress2">0/4 уроков</small></div>
+<div class="card"><h3>📝 Грамматика</h3><p class="muted">Первые предложения.</p><div class="progress"><span id="bar3"></span></div><small id="progress3">0/4 уроков</small></div>
+</div>
+<h2 class="section">Список уроков</h2>
+<div id="lessons"></div>
+<h2 class="section">Уроки преподавателя</h2>
+<div id="extraLessons"></div>
 </section>
 
-<section class="page" id="teacher">
- <div class="hero">
-  <span class="tag">TEACHER SPACE</span>
-  <h2>Teacher Studio 👩🏻‍🏫</h2>
-  <p>Create your own Korean lessons and add YouTube video materials.</p>
- </div>
- <div class="card">
-  <h2>Create a new lesson</h2>
-  <label>Lesson title</label>
-  <input id="lessonTitle" placeholder="For example: Hangul — Korean Alphabet">
-  <label>Lesson description</label>
-  <textarea id="lessonDescription" placeholder="What will students learn?"></textarea>
-  <label>YouTube video link</label>
-  <input id="lessonVideo" placeholder="Paste a YouTube link here">
-  <label>Vocabulary or notes</label>
-  <textarea id="lessonNotes" placeholder="Add Korean words, translations or grammar notes"></textarea>
-  <button class="btn" onclick="addLesson()">＋ Publish lesson</button>
-  <p class="muted">Your lessons will appear in the Courses section on this device.</p>
- </div>
- <div class="card">
-  <h2>My lessons</h2>
-  <div id="teacherLessons"><p class="muted">You haven't created any lessons yet.</p></div>
- </div>
- <div class="notice">Demo version: lessons are saved in this browser only. A real teacher account and shared student access will be added with the platform's backend.</div>
-</section>
-
+<!-- VOCABULARY -->
 <section class="page" id="vocabulary">
- <h2>Vocabulary 🌷</h2>
- <div class="grid">
-  <div class="course"><h3>안녕하세요</h3><p class="muted">Annyeonghaseyo</p><strong>Hello</strong></div>
-  <div class="course"><h3>감사합니다</h3><p class="muted">Gamsahamnida</p><strong>Thank you</strong></div>
-  <div class="course"><h3>사랑</h3><p class="muted">Sarang</p><strong>Love</strong></div>
-  <div class="course"><h3>친구</h3><p class="muted">Chingu</p><strong>Friend</strong></div>
-  <div class="course"><h3>학교</h3><p class="muted">Hakgyo</p><strong>School</strong></div>
-  <div class="course"><h3>행복</h3><p class="muted">Haengbok</p><strong>Happiness</strong></div>
- </div>
+<div class="row"><h2>Мой словарь</h2><button class="btn" onclick="toggle('addWord')">＋ Добавить</button></div>
+<div class="card" id="addWord" style="display:none">
+<label>Слово на корейском</label><input id="korean" placeholder="안녕하세요">
+<label>Перевод</label><input id="translation" placeholder="Здравствуйте">
+<label>Транскрипция</label><input id="pronunciation" placeholder="annyeonghaseyo">
+<button class="btn" onclick="addWord()">Сохранить</button>
+</div>
+<input id="searchWord" placeholder="Поиск слова..." oninput="renderWords()">
+<div id="words"></div>
 </section>
 
+<!-- PRACTICE -->
 <section class="page" id="practice">
- <h2>Practice ✏️</h2>
- <div class="card">
-  <h3>What does 감사합니다 mean?</h3>
-  <button class="btn secondary" onclick="alert('Correct! It means Thank you 🌸')">Thank you</button>
-  <button class="btn secondary" onclick="alert('Try again!')">Goodbye</button>
-  <button class="btn secondary" onclick="alert('Try again!')">Friend</button>
- </div>
+<div class="grid two">
+<div class="card">
+<h2>Карточки для запоминания</h2>
+<p class="muted">Нажми на карточку, чтобы увидеть перевод.</p>
+<div class="flash" onclick="flipCard()"><strong id="flashWord">안녕하세요</strong><p id="flashTranslation">Нажми, чтобы открыть перевод</p></div>
+<button class="btn" onclick="nextCard()">Следующее слово →</button></div>
+<div class="card">
+<h2>Мини-тест</h2>
+<p class="muted">Выбери правильный перевод.</p>
+<div id="quiz"></div>
+<button class="btn" onclick="newQuiz()">Новый вопрос</button>
+</div>
+</div>
+<div class="card"><h2>Тренировка чтения</h2><h2>가 나 다 라 마 바 사 아 자 차</h2><p class="muted">Прочитай слоги вслух.</p></div>
 </section>
 
+<!-- PLANNER -->
 <section class="page" id="planner">
- <h2>Study Planner 📅</h2>
- <div class="card">
-  <label>New study task</label>
-  <input id="taskInput" placeholder="For example: Learn 10 new words">
-  <button class="btn" onclick="addTask()">Add task</button>
-  <div id="tasks"></div>
- </div>
+<h2>План обучения</h2>
+<div class="card">
+<label>Новая задача</label>
+<input id="taskInput" placeholder="Например: повторить 10 слов">
+<label>Дата</label>
+<input type="date" id="taskDate">
+<button class="btn" onclick="addTask()">Добавить задачу</button>
+</div>
+<h2 class="section">Мои задачи</h2>
+<div id="tasks"></div>
 </section>
 
+<!-- WORKBOOK -->
 <section class="page" id="workbook">
- <h2>My Workbook 📓</h2>
- <div class="card">
-  <p class="muted">Your personal learning notes.</p>
-  <textarea id="notebook" placeholder="Write your Korean notes here..."></textarea>
-  <span class="tag" id="saveStatus">Saved on this device</span>
- </div>
+<h2>Моя тетрадь</h2>
+<div class="card">
+<label>Название заметки</label>
+<input id="noteTitle" placeholder="Например: Частицы 은/는">
+<label>Заметка</label>
+<textarea id="noteText" placeholder="Запиши сюда правило или пример..."></textarea>
+<button class="btn" onclick="addNote()">Сохранить заметку</button>
+</div>
+<h2 class="section">Мои записи</h2>
+<div id="notes"></div>
 </section>
 
-<section class="page" id="group">
- <h2>Study Group 💌</h2>
- <div class="hero">
-  <h2>Learn together!</h2>
-  <p>A space for sharing your learning progress and encouraging each other.</p>
-  <p class="muted">Group sharing and student accounts will be connected in a future version.</p>
- </div>
+<!-- TEACHER -->
+<section class="page" id="teacher">
+<div class="notice">Это демонстрационный кабинет. Добавленные уроки будут видны в разделе «Курсы» на этом же устройстве. Для настоящих аккаунтов учеников и преподавателей потребуется подключить сервер и базу данных.</div>
+<h2 class="section">Создать урок</h2>
+<div class="card">
+<label>Название урока</label>
+<input id="lessonTitle" placeholder="Например: Корейские приветствия">
+<label>Категория</label>
+<select id="lessonCategory">
+<option>Хангыль</option><option>Лексика</option><option>Грамматика</option><option>Аудирование</option>
+</select>
+<label>Описание урока</label>
+<textarea id="lessonDescription" placeholder="Что изучит ученик?"></textarea>
+<label>Ссылка на YouTube (необязательно)</label>
+<input id="lessonVideo" placeholder="https://youtube.com/...">
+<button class="btn" onclick="addLesson()">Опубликовать урок</button>
+</div>
+<h2 class="section">Мои уроки</h2>
+<div id="teacherLessons"></div>
 </section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+<h2>Настройки профиля</h2>
+<div class="card">
+<label>Имя ученика</label>
+<input id="profileName" placeholder="Твоё имя">
+<button class="btn" onclick="saveProfile()">Сохранить профиль</button>
+</div>
+<div class="card">
+<h3>Резервная копия</h3>
+<p class="muted">Сохрани свои данные в файл.</p>
+<button class="btn secondary" onclick="exportData()">Экспортировать данные</button>
+<p class="muted">Восстановить данные из JSON-файла:</p>
+<input type="file" id="importFile" accept=".json">
+</div>
+<div class="card">
+<h3>Сброс данных</h3>
+<button class="btn danger" onclick="resetData()">Сбросить данные</button>
+</div>
+</section>
+
+<footer>Korean Journey · 나만의 한국어 여정</footer>
 </main>
 </div>
 
 <script>
-const pages = document.querySelectorAll('.page');
-const navButtons = document.querySelectorAll('.nav-btn');
+const KEY='koreanJourneyData';
+const defaultLessons=[
+['h1','Хангыль','Знакомство с корейским алфавитом','Хангыль — корейская письменность.'],
+['h2','Хангыль','Основные гласные','ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ'],
+['h3','Хангыль','Основные согласные','ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ'],
+['h4','Хангыль','Собираем слоги','Учимся соединять буквы в слоги.'],
+['w1','Лексика','Приветствия','안녕하세요 и другие выражения.'],
+['w2','Лексика','Знакомство','Как представиться по-корейски.'],
+['w3','Лексика','Числа','Корейские системы чисел.'],
+['w4','Лексика','Повседневные слова','Полезные слова на каждый день.'],
+['g1','Грамматика','Порядок слов','Строим простые предложения.'],
+['g2','Грамматика','Частицы 은/는','Тема предложения.'],
+['g3','Грамматика','이에요 / 예요','Вежливое окончание.'],
+['g4','Грамматика','Отрицание 안','Как строить отрицательные предложения.']
+].map(([id,category,title,description])=>({id,category,title,description}));
 
-function showPage(id) {
-  pages.forEach(p => p.classList.toggle('active', p.id === id));
-  navButtons.forEach(b => b.classList.toggle('active', b.dataset.page === id));
+const initialWords=[
+['안녕하세요','Здравствуйте','annyeonghaseyo'],['감사합니다','Спасибо','gamsahamnida'],
+['네','Да','ne'],
+['아니요','Нет','aniyo'],
+['학교','Школа','hakgyo'],
+['친구','Друг','chingu'],
+['사랑','Любовь','sarang'],
+['물','Вода','mul'],
+['책','Книга','chaek'],
+['오늘','Сегодня','oneul']
+].map((x,i)=>({id:'seed'+i,korean:x[0],translation:x[1],pronunciation:x[2]}));
 
-  const names = {
-    home: 'Welcome to your journey 🌸',
-    courses: 'My Courses 📚',
-    vocabulary: 'Vocabulary 🌷',
-    practice: 'Practice ✏️',
-    planner: 'Study Planner 📅',
-    workbook: 'My Workbook 📓',
-    group: 'Study Group 💌',
-    teacher: 'Teacher Studio 👩🏻‍🏫'
-  };
-
-  document.getElementById('heading').textContent =
-    names[id] || 'Korean Journey';
-
-  window.scrollTo(0, 0);
+function fresh(){return {points:0,completed:[],words:initialWords.map(x=>({...x})),tasks:[],notes:[],customLessons:[],name:''}}
+function load(){
+try{let x=JSON.parse(localStorage.getItem(KEY));return x?{...fresh(),...x}:fresh()}
+catch(e){return fresh()}
 }
+let data=load(),cardIndex=0,flipped=false,quizWord=null,quizDone=false;
+const el=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-navButtons.forEach(button => {
-  button.addEventListener('click', () => showPage(button.dataset.page));
+function go(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+const names={home:'Главная',courses:'Курсы',vocabulary:'Словарь',practice:'Практика',planner:'План обучения',workbook:'Моя тетрадь',teacher:'Преподаватель',settings:'Настройки'};
+el('pageTitle').textContent=names[id]||'Korean Journey';
+if(id==='practice')renderQuiz();
+window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function toggle(id){let x=el(id);x.style.display=x.style.display==='none'?'block':'none'}
+
+function update(){
+el('points').textContent=data.points;
+el('pointCount').textContent=data.points;
+el('doneCount').textContent=data.completed.length;
+el('wordCount').textContent=data.words.length;
+renderLessons();renderWords();renderTasks();renderNotes();renderTeacherLessons();renderFlash();
+['Хангыль','Лексика','Грамматика'].forEach((cat,i)=>{
+let total=defaultLessons.filter(x=>x.category===cat).length;
+let done=defaultLessons.filter(x=>x.category===cat&&data.completed.includes(x.id)).length;
+el('bar'+(i+1)).style.width=(done/total*100)+'%';
+el('progress'+(i+1)).textContent=done+'/'+total+' уроков';
 });
+}
+function renderLessons(){
+el('lessons').innerHTML=defaultLessons.map((l,i)=>{
+let done=data.completed.includes(l.id);
+return <div class="lesson"><div class="lesson-info"><strong>${i+1}. ${safe(l.title)}</strong><br><small>${safe(l.category)} · ${safe(l.description)}</small></div><button class="btn ${done?'secondary':''}" onclick="completeLesson('${l.id}')">${done?'Готово ✓':'Завершить'}</button></div>;
+}).join('');
+el('extraLessons').innerHTML=data.customLessons.length?data.customLessons.map(l=><div class="lesson"><div class="lesson-info"><strong>${safe(l.title)}</strong><br><small>${safe(l.category)} · ${safe(l.description)}</small></div></div>).join(''):'<div class="empty">Дополнительных уроков пока нет.</div>';
+}
+function completeLesson(id){
+if(data.completed.includes(id))return;
+data.completed.push(id);data.points+=10;save();update();
+}
+function renderWords(){
+let q=(el('searchWord').value||'').toLowerCase();
+let arr=data.words.filter(w=>(w.korean+' '+w.translation+' '+w.pronunciation).toLowerCase().includes(q));
+el('words').innerHTML=arr.length?arr.map(w=><div class="word-item"><div style="flex:1"><strong>${safe(w.korean)}</strong><br><small>${safe(w.translation)} · ${safe(w.pronunciation)}</small></div><button class="btn danger" onclick="deleteWord('${w.id}')">Удалить</button></div>).join(''):'<div class="empty">Слова не найдены.</div>';
+}
+function addWord(){
+let k=el('korean').value.trim(),t=el('translation').value.trim();
+if(!k||!t){alert('Заполни слово и перевод.');return}
+data.words.push({id:'w'+Date.now(),korean:k,translation:t,pronunciation:el('pronunciation').value.trim()});
+data.points+=2;['korean','translation','pronunciation'].forEach(id=>el(id).value='');
+  save();update();toggle('addWord');
+}
+function deleteWord(id){if(confirm('Удалить слово?')){data.words=data.words.filter(w=>w.id!==id);save();update()}}
+function renderFlash(){
+if(!data.words.length){el('flashWord').textContent='Словарь пуст';el('flashTranslation').textContent='Добавь слова';return}
+if(cardIndex>=data.words.length)cardIndex=0;
+let w=data.words[cardIndex];el('flashWord').textContent=flipped?w.translation:w.korean;
+el('flashTranslation').textContent=flipped?(w.pronunciation||'Перевод'):'Нажми, чтобы увидеть перевод';
+}
+function flipCard(){flipped=!flipped;renderFlash()}
+function nextCard(){cardIndex=(cardIndex+1)%Math.max(1,data.words.length);flipped=false;renderFlash()}
+function renderQuiz(){
+if(!data.words.length){el('quiz').textContent='Добавь слова в словарь.';return}
+if(!quizWord){quizWord=data.words[Math.floor(Math.random()*data.words.length)];quizDone=false}
+let choices=[quizWord,...data.words.filter(w=>w.id!==quizWord.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+el('quiz').innerHTML=<h2>${safe(quizWord.korean)}</h2><p>Выбери перевод:</p>+choices.map(w=><button class="option" onclick="answerQuiz('${w.id}',this)">${safe(w.translation)}</button>).join('')+'<p id="feedback"></p>';
+}
+function answerQuiz(id,button){
+if(quizDone)return;quizDone=true;
+let correct=id===quizWord.id;
+button.classList.add(correct?'correct':'wrong');
+if(correct){data.points+=5;save();update();el('feedback').textContent='Правильно! +5 баллов';}
+else el('feedback').textContent='Правильный ответ: '+quizWord.translation;
+document.querySelectorAll('#quiz .option').forEach(b=>b.disabled=true);
+}
+function newQuiz(){quizWord=null;renderQuiz()}
 
-const quotes = [
-  '"Small steps every day lead to big changes."',
-  '"You are closer than you were yesterday."',
-  '"Every word is a new beginning."',
-  '"천천히, 하지만 꾸준히 — Slowly, but consistently."'
-];
+function addTask(){
+let text=el('taskInput').value.trim();if(!text){alert('Напиши задачу.');return}
+data.tasks.push({id:'t'+Date.now(),text,date:el('taskDate').value,done:false});
+el('taskInput').value='';el('taskDate').value='';save();update();
+}
+function renderTasks(){
+el('tasks').innerHTML=data.tasks.length?data.tasks.map(t=><div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="checkTask('${t.id}',this.checked)" style="width:auto"><div style="flex:1"><strong>${safe(t.text)}</strong><br><small>${safe(t.date||'Без даты')}</small></div><button class="btn danger" onclick="deleteTask('${t.id}')">Удалить</button></div>).join(''):'<div class="empty">Задач пока нет.</div>';
+}
+function checkTask(id,done){
+let t=data.tasks.find(x=>x.id===id);if(!t)return;
+if(done&&!t.done)data.points+=3;if(!done&&t.done)data.points=Math.max(0,data.points-3);
+t.done=done;save();update();
+}
+function deleteTask(id){data.tasks=data.tasks.filter(t=>t.id!==id);save();update()}
 
-document.getElementById('quote').textContent =
-  quotes[new Date().getDate() % quotes.length];
+function addNote(){
+let title=el('noteTitle').value.trim(),body=el('noteText').value.trim();
+if(!title||!body){alert('Заполни заголовок и текст.');return}
+data.notes.push({id:'n'+Date.now(),title,body});
+el('noteTitle').value='';el('noteText').value='';save();update();
+}
+function renderNotes(){
+el('notes').innerHTML=data.notes.length?data.notes.map(n=><div class="note"><div style="flex:1"><strong>${safe(n.title)}</strong><p style="white-space:pre-wrap">${safe(n.body)}</p></div><button class="btn danger" onclick="deleteNote('${n.id}')">Удалить</button></div>).join(''):'<div class="empty">Заметок пока нет.</div>';
+}
+function deleteNote(id){data.notes=data.notes.filter(n=>n.id!==id);save();update()}
 
-function getLessons() {
-  try {
-    return JSON.parse(localStorage.getItem('kj_lessons') || '[]');
-  } catch (error) {
-    return [];
+function addLesson(){
+let title=el('lessonTitle').value.trim(),description=el('lessonDescription').value.trim();
+if(!title||!description){alert('Добавь название и описание.');return}
+data.customLessons.push({id:'l'+Date.now(),title,description,category:el('lessonCategory').value,video:el('lessonVideo').value.trim()});
+['lessonTitle','lessonDescription','lessonVideo'].forEach(id=>el(id).value='');
+save();update();alert('Урок добавлен!');
   }
+function renderTeacherLessons(){
+el('teacherLessons').innerHTML=data.customLessons.length?data.customLessons.map(l=><div class="lesson"><div class="lesson-info"><strong>${safe(l.title)}</strong><br><small>${safe(l.category)}</small></div><button class="btn danger" onclick="deleteLesson('${l.id}')">Удалить</button></div>).join(''):'<div class="empty">Ты ещё не создала уроки.</div>';
 }
+function deleteLesson(id){data.customLessons=data.customLessons.filter(l=>l.id!==id);save();update()}
 
-function saveLessons(lessons) {
-  localStorage.setItem('kj_lessons', JSON.stringify(lessons));
-  renderLessons();
+function saveProfile(){
+data.name=el('profileName').value.trim();save();alert('Профиль сохранён!');
 }
-
-function getYoutubeId(url) {
-  const match = url.match(
-    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/
-  );
-
-  return match ? match[1] : null;
+function exportData(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='korean-journey-backup.json';a.click();URL.revokeObjectURL(a.href);
 }
-
-function escapeHTML(text) {
-  return String(text).replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[c]));
-}
-
-function addLesson() {
-  const title = document.getElementById('lessonTitle').value.trim();
-  const description = document.getElementById('lessonDescription').value.trim();
-  const video = document.getElementById('lessonVideo').value.trim();
-  const notes = document.getElementById('lessonNotes').value.trim();
-
-  if (!title) {
-    alert('Please enter a lesson title.');
-    return;
-  }
-
-  const lessons = getLessons();
-
-  lessons.push({
-    title,
-    description,
-    video,
-    notes
-  });
-
-  saveLessons(lessons);
-
-  document.getElementById('lessonTitle').value = '';
-  document.getElementById('lessonDescription').value = '';
-  document.getElementById('lessonVideo').value = '';
-  document.getElementById('lessonNotes').value = '';
-
-  alert('Your lesson has been added!');
-}
-
-function renderLessons() {
-  const lessons = getLessons();
-
-  const teacher = document.getElementById('teacherLessons');
-  const courses = document.getElementById('courseLessons');
-
-  document.getElementById('lessonCount').textContent = lessons.length;
-
-  if (!lessons.length) {
-    teacher.innerHTML =
-      '<p class="muted">You haven’t created any lessons yet.</p>';
-
-    courses.innerHTML =
-      '<div class="card"><p class="muted">Your lessons will appear here.</p></div>';
-
-    return;
-  }
-
-  teacher.innerHTML = '';
-  courses.innerHTML = '';
-
-  lessons.forEach((lesson, index) => {
-    const id = getYoutubeId(lesson.video || '');
-
-    const video = id
-      ? <iframe src="https://www.youtube.com/embed/${id}" allowfullscreen title="YouTube lesson video"></iframe>
-      : '';
-
-    const html = 
-      <h3>${escapeHTML(lesson.title)}</h3>
-      <p class="muted">${escapeHTML(lesson.description || 'Korean lesson')}</p>
-      ${video}
-      <p>${escapeHTML(lesson.notes || '')}</p>
-    ;
-
-    const teacherCard = document.createElement('div');
-    teacherCard.className = 'lesson';
-
-    teacherCard.innerHTML = html +
-      <button class="btn secondary" onclick="deleteLesson(${index})">Delete lesson</button>;
-
-    teacher.appendChild(teacherCard);
-
-    const courseCard = document.createElement('div');
-    courseCard.className = 'card';
-    courseCard.innerHTML = html;
-
-    courses.appendChild(courseCard);
-  });
-}
-
-function deleteLesson(index) {
-  const lessons = getLessons();
-
-  lessons.splice(index, 1);
-
-  saveLessons(lessons);
-}function addTask() {
-  const input = document.getElementById('taskInput');
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  const item = document.createElement('p');
-  item.textContent = '☐ ' + text;
-
-  document.getElementById('tasks').appendChild(item);
-
-  input.value = '';
-}
-
-const notebook = document.getElementById('notebook');
-
-notebook.value = localStorage.getItem('kj_notes') || '';
-
-notebook.addEventListener('input', () => {
-  localStorage.setItem('kj_notes', notebook.value);
-
-  document.getElementById('saveStatus').textContent = 'Saved ✓';
+el('importFile').addEventListener('change',async e=>{
+let file=e.target.files[0];if(!file)return;
+try{
+let x=JSON.parse(await file.text());
+if(!x!Array.isArray(x.words)!Array.isArray(x.tasks))throw new Error('Неверный файл');
+data={...fresh(),...x};save();update();alert('Данные восстановлены!');
+}catch(err){alert('Не удалось прочитать файл.')}
+e.target.value='';
 });
-
-function greeting() {
-  const hour = new Date().getHours();
-
-  document.getElementById('greeting').textContent =
-    hour < 12
-      ? 'GOOD MORNING 🌸'
-      : hour < 18
-        ? 'GOOD AFTERNOON 🌸'
-        : 'GOOD EVENING 🌙';
+function resetData(){
+if(confirm('Удалить все сохранённые данные?')){
+data=fresh();save();update();alert('Данные сброшены.');
 }
-
-greeting();
-renderLessons();
+}
+update();
 </script>
 </body>
 </html>
+  
